@@ -1,4 +1,7 @@
 import React, { useState } from 'react';
+import { use } from 'react';
+import { useEffect } from 'react';
+import axios from 'axios';
 
 const AuthPage = () => {
   const [isSignIn, setIsSignIn] = useState(true);
@@ -19,7 +22,6 @@ const AuthPage = () => {
     setShowPassword(false);
     setShowConfirmPassword(false);
   };
-
   const toggleMode = () => {
     setIsSignIn(!isSignIn);
     resetForm();
@@ -68,11 +70,25 @@ const AuthPage = () => {
     if (isSignIn) {
       if (validateSignIn()) {
         alert(`Signed in as ${email}`);
+        axios.post('localhost:3000/api/auth/login', { email, password })
+          .then(response => {
+            console.log('Login successful:', response.data);
+          })
+          .catch(error => {
+            console.error('Login failed:', error);
+          });
         resetForm();
       }
     } else {
       if (validateSignUp()) {
         alert(`Account created for ${name}! You can now sign in.`);
+          axios.post('localhost:3000/api/auth/register', { name, email, password })
+          .then(response => {
+            console.log('Registration successful:', response.data);
+          })
+          .catch(error => {
+            console.error('Registration failed:', error);
+          });
         setIsSignIn(true);
         resetForm();
       }

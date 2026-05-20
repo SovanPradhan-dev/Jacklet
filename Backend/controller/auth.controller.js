@@ -1,5 +1,4 @@
 import userModel from "../models/user.model.js";
-import bcrypt from "bcryptjs" ;
 import jwt from "jsonwebtoken" ;
 const registerUser = async (req, res) => {
     const {name, email, password} = req.body ;
